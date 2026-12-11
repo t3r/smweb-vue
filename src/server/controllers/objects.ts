@@ -7,6 +7,7 @@ import {
   validateCountry,
   validateDescriptionSearch,
   validateOptionalInt,
+  validateOptionalNonNegativeInt,
   validateOffset,
   validateLimit,
 } from '../utils/validateInput.js'
@@ -19,7 +20,7 @@ export async function getObjects(req: Request, res: Response): Promise<void> {
     const offsetVal = validateOffset(offset)
     const limitVal = validateLimit(limit)
     const countryParam = validateCountry(country)
-    const groupParam = validateOptionalInt(group)
+    const groupParam = validateOptionalNonNegativeInt(group)
     const modelParam = validateOptionalInt(model)
     const sortFieldVal = sortField && OBJECT_SORT_FIELDS.has(String(sortField)) ? String(sortField) : null
     const sortOrderVal = sortOrder != null ? (Number(sortOrder) === 1 ? 1 : -1) : null
