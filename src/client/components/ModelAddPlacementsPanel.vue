@@ -38,29 +38,31 @@
 
     <h3 class="section-title">Pending placements</h3>
     <p v-if="drafts.length === 0" class="text-secondary">None yet — use the map or paste a list below.</p>
-    <div v-else class="drafts-table-wrap mb-4">
-      <DataTable :value="drafts" data-key="key" responsive-layout="scroll">
-        <Column header="#" style="width: 2.5rem">
-          <template #body="{ index }">{{ index + 1 }}</template>
-        </Column>
-        <Column field="lon" header="Lon">
-          <template #body="{ data }">
-            <InputNumber v-model="data.lon" :min-fraction-digits="3" :max-fraction-digits="8" class="w-full" @blur="onDraftCoordsBlur(data)" />
-          </template>
-        </Column>
-        <Column field="lat" header="Lat">
-          <template #body="{ data }">
-            <InputNumber v-model="data.lat" :min-fraction-digits="3" :max-fraction-digits="8" class="w-full" @blur="onDraftCoordsBlur(data)" />
-          </template>
-        </Column>
+    <template v-else>
+      <p class="numeric-locale-hint">Use <strong>.</strong> (period) as the decimal separator in all numeric fields.</p>
+      <div class="drafts-table-wrap mb-4">
+        <DataTable :value="drafts" data-key="key" responsive-layout="scroll">
+          <Column header="#" style="width: 2.5rem">
+            <template #body="{ index }">{{ index + 1 }}</template>
+          </Column>
+          <Column field="lon" header="Lon">
+            <template #body="{ data }">
+              <InputNumber v-model="data.lon" :min-fraction-digits="3" :max-fraction-digits="8" class="w-full" locale="en-US" :use-grouping="false" @blur="onDraftCoordsBlur(data)" />
+            </template>
+          </Column>
+          <Column field="lat" header="Lat">
+            <template #body="{ data }">
+              <InputNumber v-model="data.lat" :min-fraction-digits="3" :max-fraction-digits="8" class="w-full" locale="en-US" :use-grouping="false" @blur="onDraftCoordsBlur(data)" />
+            </template>
+          </Column>
         <Column field="heading" header="Heading °">
           <template #body="{ data }">
-            <InputNumber v-model="data.heading" :min="0" :max="360" class="w-full" />
+            <InputNumber v-model="data.heading" :min="0" :max="360" class="w-full" locale="en-US" :use-grouping="false" />
           </template>
         </Column>
         <Column field="offset" header="Elev offset (m)">
           <template #body="{ data }">
-            <InputNumber v-model="data.offset" class="w-full" />
+            <InputNumber v-model="data.offset" class="w-full" locale="en-US" :use-grouping="false" />
           </template>
         </Column>
         <Column header="Country" style="width: 5rem">
@@ -77,7 +79,8 @@
           </template>
         </Column>
       </DataTable>
-    </div>
+      </div>
+    </template>
 
     <h3 class="section-title">Paste list</h3>
     <Textarea v-model="pasteText" rows="5" class="w-full paste-area mb-2" placeholder="12.34 55.67 90 0&#10;12.35 55.68" />
@@ -375,6 +378,11 @@ watch(needsGuestEmail, () => {
   margin: 0 0 0.5rem 0;
   font-size: 1rem;
   font-weight: 600;
+}
+.numeric-locale-hint {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
 }
 .form-grid {
   display: grid;

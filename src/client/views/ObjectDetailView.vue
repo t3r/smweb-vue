@@ -36,21 +36,22 @@
         <div class="update-form-grid">
           <div class="field">
             <label for="edit-longitude">Longitude</label>
-            <InputNumber id="edit-longitude" v-model="editForm.longitude" :min-fraction-digits="2" :max-fraction-digits="6" />
+            <InputNumber id="edit-longitude" v-model="editForm.longitude" :min-fraction-digits="2" :max-fraction-digits="6" locale="en-US" :use-grouping="false" />
           </div>
           <div class="field">
             <label for="edit-latitude">Latitude</label>
-            <InputNumber id="edit-latitude" v-model="editForm.latitude" :min-fraction-digits="2" :max-fraction-digits="6" />
+            <InputNumber id="edit-latitude" v-model="editForm.latitude" :min-fraction-digits="2" :max-fraction-digits="6" locale="en-US" :use-grouping="false" />
           </div>
           <div class="field">
             <label for="edit-offset">Elevation offset (m)</label>
-            <InputNumber id="edit-offset" v-model="editForm.offset" />
+            <InputNumber id="edit-offset" v-model="editForm.offset" locale="en-US" :use-grouping="false" />
           </div>
           <div class="field">
             <label for="edit-heading">Heading (°)</label>
-            <InputNumber id="edit-heading" v-model="editForm.heading" :min="0" :max="360" />
+            <InputNumber id="edit-heading" v-model="editForm.heading" :min="0" :max="360" locale="en-US" :use-grouping="false" />
           </div>
         </div>
+        <p class="numeric-locale-hint">Use <strong>.</strong> (period) as the decimal separator in all numeric fields.</p>
         <div v-if="needsContactEmail" class="field mt-2">
           <label for="edit-email">Email <span class="required">*</span></label>
           <InputText id="edit-email" v-model="requestEmail" type="email" placeholder="Your email address" class="w-full" />
@@ -388,6 +389,7 @@ watch(needsContactEmail, () => {
 .field small { font-size: 0.75rem; margin-top: 0.15rem; }
 .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
 .no-change-hint { color: var(--p-text-muted-color); font-size: 0.75rem; }
+.numeric-locale-hint { margin: 0.25rem 0 0; font-size: 0.75rem; color: var(--p-text-muted-color); }
 .update-map-block { max-width: 28rem; }
 .update-map-label { display: block; font-weight: 500; font-size: 0.875rem; color: var(--p-text-color); margin-bottom: 0.35rem; }
 .text-secondary { color: var(--p-text-muted-color); font-size: 0.875rem; }
